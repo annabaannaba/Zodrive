@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zo Drive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      @keyframes slide-up {
+        from { transform: translateY(100%); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .animate-slide-up {
+        animation: slide-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+      }
+      
+      /* Glassmorphism Effect for Cards */
+      .card-glass {
+        background-color: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .dark .card-glass {
+        background-color: rgba(30, 41, 59, 0.7); /* slate-800 */
+        border: 1px solid rgba(71, 85, 105, 0.5); /* slate-600 */
+      }
+
+      /* Animations for the Professional 3D map */
+      @keyframes map-pan {
+        0% { transform: rotateX(60deg) rotateZ(-30deg) translate(0, 0); }
+        50% { transform: rotateX(60deg) rotateZ(-30deg) translate(-20px, 10px); }
+        100% { transform: rotateX(60deg) rotateZ(-30deg) translate(0, 0); }
+      }
+      .animate-map-pan {
+        animation: map-pan 15s ease-in-out infinite;
+      }
+      @keyframes draw-line {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+       .animate-draw-line {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw-line 3s ease-out forwards;
+        animation-delay: 0.5s;
+      }
+      .route-glow {
+        filter: drop-shadow(0 0 5px #00B894);
+      }
+      @keyframes pulse-marker {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+        50% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+      }
+      .animate-pulse-marker {
+        animation: pulse-marker 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      }
+      .perspective-\[800px\] {
+        perspective: 800px;
+      }
+      .building {
+        position: absolute;
+        background-color: #2d3748; /* dark:bg-gray-800 */
+        border: 1px solid #4a5568; /* dark:border-gray-600 */
+        transform-style: preserve-3d;
+      }
+      .building-face {
+        position: absolute;
+        background-color: inherit;
+        border: inherit;
+        opacity: 0.9;
+      }
+
+      /* Animations for Toast */
+      @keyframes toast-in {
+        from { transform: translateY(20px) scale(0.9); opacity: 0; }
+        to { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      @keyframes toast-out {
+        from { transform: translateY(0) scale(1); opacity: 1; }
+        to { transform: translateY(20px) scale(0.9); opacity: 0; }
+      }
+      .toast-in { animation: toast-in 0.3s ease-out forwards; }
+      .toast-out { animation: toast-out 0.3s ease-in forwards; }
+
+      /* Animation for Skeleton Loader */
+      @keyframes pulse-bg {
+        0%, 100% { background-color: #e2e8f0; } /* gray-200 */
+        50% { background-color: #f1f5f9; } /* gray-100 */
+      }
+      .dark @keyframes pulse-bg {
+        0%, 100% { background-color: #334155; } /* slate-700 */
+        50% { background-color: #475569; } /* slate-600 */
+      }
+      .animate-pulse-bg { animation: pulse-bg 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
